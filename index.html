@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NeoDesk AI — L’assistant intelligent des entrepreneurs</title>
+  <meta name="description" content="NeoDesk AI: assistant IA pour PME. Réponses clients automatiques, qualification leads, gain de temps." />
+  <style>
+    /* Reset light */
+    * {box-sizing:border-box;margin:0;padding:0}
+    body {font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; line-height:1.45; color:#0A1F44; background:#f7fbff;}
+    .container {max-width:960px;margin:32px auto;padding:20px;}
+    header {display:flex;align-items:center;gap:16px;margin-bottom:20px;}
+    .logo {width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,#0A1F44,#008CFF);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:26px;}
+    h1 {font-size:28px;margin-bottom:8px;}
+    p.lead {color:#13305a;margin-bottom:16px;}
+    .grid {display:grid;grid-template-columns:1fr;gap:18px;}
+    .card {background:white;padding:18px;border-radius:12px;box-shadow:0 6px 18px rgba(10,31,68,0.06);}
+    .features {display:flex;flex-direction:column;gap:10px;}
+    .feature {display:flex;gap:12px;align-items:flex-start}
+    .dot {width:10px;height:10px;border-radius:50%;background:#008CFF;margin-top:6px}
+    .cta-row {display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .btn {background:#008CFF;color:white;padding:12px 16px;border-radius:10px;border:none;cursor:pointer;text-decoration:none;font-weight:600}
+    .btn.secondary {background:transparent;color:#0A1F44;border:1px solid rgba(10,31,68,0.08)}
+    form {display:flex;flex-direction:column;gap:10px}
+    input, textarea, select {padding:10px;border-radius:8px;border:1px solid #e6eefc}
+    footer {text-align:center;color:#6b7ea6;margin-top:18px;font-size:13px}
+    @media(min-width:760px){
+      .grid {grid-template-columns:1fr 360px;}
+      h1{font-size:34px}
+    }
+    .small {font-size:13px;color:#466089}
+    .badge {display:inline-block;background:#e8f4ff;color:#0A1F44;padding:6px 10px;border-radius:999px;font-weight:600}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">N</div>
+      <div>
+        <div class="badge">NeoDesk AI (Bêta)</div>
+        <div class="small">L’assistant intelligent des entrepreneurs</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section>
+        <div class="card">
+          <h1>Libérez du temps — NeoDesk AI gère vos messages</h1>
+          <p class="lead">NeoDesk AI répond automatiquement à vos clients, qualifier les leads, organise vos contacts et vous permet de gagner jusqu’à <strong>30h/mois</strong>.</p>
+
+          <div class="features">
+            <div class="feature"><div class="dot"></div><div><strong>Réponses 24/7</strong><div class="small">Répondre vite et correctement aux demandes entrants.</div></div></div>
+            <div class="feature"><div class="dot"></div><div><strong>Qualification de prospects</strong><div class="small">Collecte nom, email, besoin, budget, délai automatiquement.</div></div></div>
+            <div class="feature"><div class="dot"></div><div><strong>Intégration simple</strong><div class="small">Connexion site ou email en 5 minutes (HubSpot / Google Sheet…)</div></div></div>
+            <div class="feature"><div class="dot"></div><div><strong>Dashboard</strong><div class="small">Suivez les leads et réponses en un coup d’oeil.</div></div></div>
+          </div>
+
+          <div class="cta-row" style="margin-top:18px">
+            <a class="btn" href="#signup">Je veux le test gratuit</a>
+            <a class="btn secondary" href="mailto:neodesk.ai@gmail.com?subject=Test%20NeoDesk%20AI%20-%20B%C3%AAta">Me contacter</a>
+          </div>
+
+          <p class="small" style="margin-top:12px">Offre bêta : 30 jours gratuits, places limitées (10 entreprises). Aucun paiement demandé.</p>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="card">
+          <h2>Comment ça marche</h2>
+          <ol style="margin-top:10px;padding-left:18px">
+            <li>Vous vous inscrivez au test gratuit</li>
+            <li>Je connecte NeoDesk AI à votre site / email</li>
+            <li>L’IA répond et récupère les infos de leads</li>
+            <li>Vous recevez les leads et feedbacks dès le jour 1</li>
+          </ol>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card" id="signup">
+          <h3>Inscription Test Gratuit</h3>
+          <p class="small">30 jours gratuits — limité à 10 entreprises.</p>
+
+          <!-- Simple form: if you prefer, change action to your Zapier/Forms endpoint -->
+          <form onsubmit="handleSubmit(event)">
+            <input type="text" id="name" placeholder="Nom de l'entreprise / Votre nom" required />
+            <input type="email" id="email" placeholder="Email" required />
+            <input type="text" id="site" placeholder="Site web (ou Facebook / Instagram)" />
+            <select id="sector">
+              <option value="">Secteur (ex: e-commerce, services)</option>
+              <option value="ecommerce">E-commerce</option>
+              <option value="services">Services</option>
+              <option value="agence">Agence</option>
+              <option value="other">Autre</option>
+            </select>
+            <textarea id="message" placeholder="Message / Besoin particulier (optionnel)" rows="3"></textarea>
+            <button class="btn" type="submit">Demander mon test gratuit</button>
+            <p id="status" class="small" style="margin-top:8px;color:#2b587a;display:none"></p>
+          </form>
+
+          <script>
+            function handleSubmit(e){
+              e.preventDefault();
+              const name = document.getElementById('name').value;
+              const email = document.getElementById('email').value;
+              const site = document.getElementById('site').value;
+              const sector = document.getElementById('sector').value;
+              const msg = document.getElementById('message').value;
+              const status = document.getElementById('status');
+              status.style.display='block';
+              status.innerText='Envoi en cours...';
+              // Basic fallback: open mail client with prefilled content
+              const subject = encodeURIComponent('Demande Test NeoDesk AI - ' + name);
+              const body = encodeURIComponent('Nom: ' + name + '\\nEmail: ' + email + '\\nSite: ' + site + '\\nSecteur: ' + sector + '\\nMessage: ' + msg);
+              window.location.href = 'mailto:neodesk.ai@gmail.com?subject=' + subject + '&body=' + body;
+              status.innerText='Merci — votre client mail va s\'ouvrir. Si rien ne se passe, envoyez un mail à neodesk.ai@gmail.com';
+            }
+          </script>
+        </div>
+
+        <div style="height:12px"></div>
+
+        <div class="card">
+          <h4>Contact rapide</h4>
+          <p class="small">Email : <a href="mailto:neodesk.ai@gmail.com">neodesk.ai@gmail.com</a></p>
+          <p class="small">LinkedIn : NeoDesk AI (page à créer)</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      © NeoDesk AI — Test bêta. Conçu pour PME et indépendants.  
+    </footer>
+  </div>
+</body>
+</html>
